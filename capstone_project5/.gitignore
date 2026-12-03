@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.env
+.env.*
+*.db
+*.db-*
+netpulse.db
+netpulse.db-*
+backups/
+NetPulse_HandsOn07_Source.zip

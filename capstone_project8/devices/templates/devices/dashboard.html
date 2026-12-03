@@ -1,0 +1,19 @@
+{% extends 'devices/base.html' %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="eyebrow">NETWORK OPERATIONS <span>/</span> OVERVIEW</p><h1>Network overview</h1><p class="subtitle">Your device inventory at a glance.</p></div>
+  <a class="button primary" href="{% url 'admin:devices_device_add' %}"><span aria-hidden="true">+</span> Add Device</a>
+</div>
+<div class="section-label"><span>FLEET SNAPSHOT</span><span>Current inventory</span></div>
+<section class="metrics" aria-label="Device summary">
+  <article class="metric"><div class="metric-head"><span>Total devices</span><span class="metric-symbol total" aria-hidden="true">#</span></div><strong>{{ counts.total }}</strong><p><span class="dot neutral"></span> Registered devices</p></article>
+  <article class="metric"><div class="metric-head"><span>Online devices</span><span class="metric-symbol online" aria-hidden="true">&#8599;</span></div><strong>{{ counts.online }}</strong><p><span class="dot green"></span> Marked online</p></article>
+  <article class="metric"><div class="metric-head"><span>Offline devices</span><span class="metric-symbol offline" aria-hidden="true">&#8600;</span></div><strong>{{ counts.offline }}</strong><p><span class="dot amber"></span> Marked offline</p></article>
+  <article class="metric"><div class="metric-head"><span>Locations</span><span class="metric-symbol location" aria-hidden="true">&#9678;</span></div><strong>{{ counts.locations }}</strong><p><span class="dot blue"></span> Distinct locations</p></article>
+</section>
+<section class="overview-band">
+  <div><p class="eyebrow">INVENTORY</p><h2>Devices across your network</h2><p>View the registered routers, switches, and servers in your fleet.</p></div>
+  <a class="button secondary" href="{% url 'devices:device_list' %}">View devices <span aria-hidden="true">&rarr;</span></a>
+</section>
+{% endblock %}
